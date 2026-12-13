@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,booktabs,xcolor,microtype,fancyhdr}
+\usepackage[margin=28mm,top=27mm,bottom=27mm,headheight=14pt,headsep=8mm]{geometry}
+\definecolor{sea}{HTML}{12595B}
+\definecolor{ink}{HTML}{142B40}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Sequential Rota placements through a common three-space}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}ROTA'S BASIS CONJECTURE\quad / \quad DIMENSION SIX}
+\fancyhead[R]{\small\sffamily\color{ink}13 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Working paper\quad / \quad For feedback \enspace\textperiodcentered\enspace AI-assisted}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength\parskip{.34em plus .1em minus .05em}
+\setlength\parindent{0pt}
+\setlength\emergencystretch{1.5em}
+\setlength\abovedisplayskip{.65em plus .15em minus .15em}
+\setlength\belowdisplayskip{.65em plus .15em minus .15em}
+\setlength\abovedisplayshortskip{.25em}
+\setlength\belowdisplayshortskip{.4em}
+\newtheoremstyle{plainblue}{.65em}{.4em}{\itshape}{}{\color{ink}\bfseries}{.}{.55em}{}
+\theoremstyle{plainblue}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\parthead}[2]{\par{\sffamily\color{sea}\bfseries\Large #1\quad #2\par}\vspace{.4em}}
+\newcommand{\subh}[1]{\par\smallskip{\sffamily\color{sea}\bfseries #1\par}\nopagebreak}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\mat}{\operatorname{Mat}}
+\newcommand{\Span}{\operatorname{span}}
+\raggedbottom
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\On}{\mathcal O}
+\newcommand{\byline}{Anonymous AI-assisted working draft \enspace\textperiodcentered\enspace 13 December 2026}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont
+Sequential Rota placements through\\a common three-space\par}
+\vspace{.55em}
+{\sffamily\small\color{sea}\byline\par}
+\vspace{.85em}
+\textbf{Abstract.} Six labelled bases of a six-dimensional space arrive one at a time. Suppose each of the first four has three members in a specified three-space. Over any field we give an irrevocable placement making every column a basis. The last two inputs are unrestricted and the fifth permutation may have either prescribed parity. A mixed Pfaffian test separates the subspace and quotient. We give a direct argument with joint access to three rows, then an online construction. In characteristic two its exceptional case uses seven explicit polynomial certificates.
+
+\subh{The placement problem}
+A basis is a list of labelled vectors. A row permutation assigns an original label to each column, bijectively. Equal vectors from different rows retain their labels. In dimension six the usual basis conjecture allows all six rows to be known when the permutations are chosen. Here each decision is final, and a later basis may depend on all earlier decisions.
+
+Fix a field \(K\), a six-dimensional \(K\)-space \(V\), and a specified three-dimensional subspace \(T\). Call a basis \emph{adapted} if three members lie in \(T\). These three form a basis of \(T\), and the other three project to a basis of \(V/T\).
+\begin{thm}\label{main}
+Given any three adapted bases together, one can place them with the first row in its given order. Every subsequent adapted fourth basis can then be placed, followed by any fifth basis and any sixth basis, each on arrival, so all six columns are bases. Either parity can be specified for the fifth permutation. These three later bases may be over successive field extensions, with \(V,T\) extended accordingly.
+\end{thm}
+\begin{thm}\label{online}
+If \(K\) contains no primitive cube root of unity and all bases are over \(K\), the same conclusion holds with the first four adapted bases also arriving one at a time.
+\end{thm}
+
+Theorem~\ref{online} includes every field of characteristic three and every finite field of order \(2^{2r+1}\). The subspace is known in advance. The hypotheses allow arbitrary lifts of quotient vectors. For example, in characteristic two take the standard basis and the columns of \(\operatorname{diag}(H,H)\), where \(H\) has columns \(110,101,111\) in binary coordinate notation. The last three axes span a common three-space. These bases share no line.
+
+\textbf{Main result (Theorem~\ref{full}, Section 8).} A second construction gives full online placement over \emph{every} field, including successive field extensions. The same four adapted rows are required. Theorems~\ref{main} and~\ref{online} supply elementary alternatives independent of the finite certificates.
+
+\subh{Proof strategy}
+A parity identity in every even dimension deals with the last two rows. In dimension six we call the subspace and quotient the two grades. For the table in Section 2 we choose the first three rows so that each grade factor has a nonzero alternating coefficient in its three unknown fourth-row vectors. This lets us choose the earlier labels before learning that row. Section 7 illustrates a limitation of a fixed placement. Sections 8--10 prove the all-field online result. Section 11 gives the literature comparison.
+
+\newpage
+\parthead{1}{A parity test for the last two bases}
+Let \(n=2m\ge2\) and \(J=\{0,\ldots,n-1\}\). In a fixed coordinate system take alternating bilinear forms \(\Omega_j\), identified with their matrices. Set
+\[
+ M(t)=\sum_{j\in J}t_j\Omega_j,\quad
+ p_I=\Big[\prod_{j\in I}t_j\Big]\pf M(t),\quad
+ h=\sum_{\substack{|I|=m\\0\in I}}p_Ip_{J\setminus I}.
+\]
+The brackets extract a coefficient. Each unordered complementary pair occurs once, so relabelling the columns does not change \(h\). We use the Pfaffian convention with \(\pf\left(\begin{smallmatrix}0&a\\-a&0\end{smallmatrix}\right)=a\).
+
+\begin{lemma}\label{parity}
+For \(W=(w_0,\ldots,w_{n-1})\) a matrix of column vectors, let \(N_\pi\) have row \(j\) given by \(\Omega_j(w_{\pi(j)},-)\). Write \(S_+,S_-\) for the sums of \(\det N_\pi\) over even and odd permutations respectively. Then, over any field,
+\[
+ S_+=\det(W)h,\qquad S_-=-\det(W)h .
+\]
+\end{lemma}
+\begin{proof}
+Work over the integer polynomial ring in the upper triangular entries of generic alternating matrices and the entries of \(W\). The row expansion gives
+\[
+ S_+-S_-=[t_0\cdots t_{n-1}]\det(W^{\mathsf t}M(t))=2\det(W)h.
+\]
+Ordering the rows by form index accounts for the permutation sign. The last equality uses \(\det M=(\pf M)^2\), in which each complementary pair is counted twice.
+
+For \(w=\sum s_iw_i\), the matrix with rows \(\Omega_j(w,-)\) kills \(w\). Its determinant vanishes over the fraction field, hence as a polynomial. Its \(s_0\cdots s_{n-1}\) coefficient is \(S_++S_-\). Now cancel \(2\) in the integer polynomial ring and specialize. This step also proves the two identities in characteristic two.
+\end{proof}
+
+\subh{Consequence for placements}
+For \(n-2\) placed rows define \(\Omega_j(u,v)=\vol(v_{0j},\ldots,v_{n-3,j},u,v)\) using a fixed volume form. If \(h\ne0\), then for any penultimate basis \(W\) there is a permutation of either desired parity with \(\det N_\pi\ne0\). Fix it before seeing the last basis \(Z\). A nonzero permutation term of \(\det(N_\pi Z)\) supplies a bijection from columns to labels of \(Z\), with every column determinant nonzero. The nonvanishings persist over extension fields. This criterion is sufficient. We need no converse.
+
+The parity split matters in characteristic two. For example, use \(n=6\), with column \(j\) initially containing the four axes \(e_j,e_{j+1},e_{j+2},e_{j+3}\), indices taken modulo six. The missing pairs form a six-cycle. Its unique unordered decomposition into two perfect matchings gives \(h=\pm1\), whereas the signed sum \(S_+-S_-\) vanishes in characteristic two.
+
+\newpage
+\parthead{2}{Separating the subspace and quotient}
+Take \(n=6\). Choose a complement \(U\) to \(T\) and use concatenated bases of \(U,T\) for the volume form. Replacing all twelve outside vectors of the four adapted rows by their projections onto \(U\) preserves \(h\) for every placement. Indeed, \(h\) is multilinear in all 24 occurrences. Expand in coordinate vectors. In each nonzero term every column uses four distinct axes. Its two-form is supported on the missing pair. For a triple of columns to contribute, its missing pairs must cover the six axes once. Each axis is therefore missing twice in the six columns, so occurs four times. The twelve given \(T\)-vectors already account for all twelve \(T\)-occurrences.
+
+Give the first three rows roles \(E,F,B\) and the future fourth row role \(A\). For display we place \(A\) before \(B\). A role permutation changes every column form by the same sign and hence leaves \(h\) unchanged. Put \(D(u,v,w)=\det_U(u,v,w)\), \([u,v,w]=\det_T(u,v,w)\). Order the two triples of each row independently, with \((i,j,k)\) a permutation of \(0,1,2\).
+
+\[
+\begin{array}{c@{\qquad}cc@{\qquad}cccccc}
+ \toprule
+ &U&T&\multicolumn{6}{c}{\text{column}}\\
+ & & &0&1&2&3&4&5\\ \midrule
+ E&(d,e,x)&(P,Q,X)&d&e&P&Q&X&x\\
+ F&(g,\ell,y)&(r,s,Y)&g&\ell&r&s&y&Y\\
+ A&(R,S,Z)&(a_0,a_1,a_2)&R&S&Z&a_2&a_0&a_1\\
+ B&(B_i,B_j,B_k)&(b_0,b_1,b_2)&b_0&b_1&b_2&B_i&B_k&B_j\\
+ \bottomrule
+\end{array}
+\]
+For this placement,
+\begin{equation}\label{factor}
+ h=H_U H_T,\qquad
+ \begin{aligned}
+ H_U&=D(d,g,R)D(e,\ell,S)\,\Psi_{ijk}(Z),\\
+ H_T&=[P,r,b_2][Q,s,a_2]\,\Delta ,
+ \end{aligned}
+\end{equation}
+where
+\[
+\begin{aligned}
+ \Psi_{ijk}(Z)&=D(Z,y,B_k)D(B_i,x,B_j)+D(Z,x,B_j)D(B_i,y,B_k),\\
+ \Delta&=[b_0,X,a_0][b_1,Y,a_1]+[b_1,X,a_0][b_0,Y,a_1].
+\end{aligned}
+\]
+To check the signs, write \(\iota_zD=D(z,-,-)\), and similarly in \(T\). The forms in columns \(0,1\) are \(\iota_{b_0}[\,]\) and \(\iota_{b_1}[\,]\) times the first two quotient determinants. Those in \(2,3\) are \(\iota_ZD\) and \(-\iota_{B_i}D\) times the first two subspace determinants. The last two forms are
+\[
+ -D(y,B_k,-)\wedge[X,a_0,-],\qquad D(x,B_j,-)\wedge[Y,a_1,-].
+\]
+The coefficient \(p_I\) is the volume coefficient of the wedge of the three indicated two-forms, by the matching expansion. Each contributing triple contains one of each type. In the triple containing column 4, choosing between 0 and 1 gives the two terms of \(\Delta\), and independently choosing between 2 and 3 gives the two terms of \(\Psi\). Both minus signs occur in each product of complementary coefficients. This proves~\eqref{factor} over the integers.
+
+For a trilinear expression \(H\) in the incoming triple write \(\Alt H\) for its signed sum over the six orders. If \(\Alt H\) is nonzero on one basis, it is a nonzero multiple of the determinant. There is then a successful order of \emph{every} incoming basis. We will make this happen separately for \(H_U\) and \(H_T\).
+
+\newpage
+\parthead{3}{Pairings in dimension three}
+The Fourier classification below is the triangle case of Ercan~\cite[Theorem 31]{E}, following Bollen and Draisma~\cite[Remark 4.1]{BD}. We give the calculation to keep track of the six distinct kernel lines. A line means a one-dimensional vector subspace. Call an invertible \(3\times3\) matrix \emph{exceptional} if the three unsigned permutation products of each parity are equal.
+
+\begin{lemma}\label{pair}
+Given bases \(E,F\) of a three-space, let \(E\) be the coordinates. Pair their members by \(\sigma\in S_3\) and put \(n_i=D(e_i,F_{\sigma(i)},-)\).
+\begin{enumerate}
+\item If the matrix of \(F\) is not exceptional, at least two pairings give three independent forms.
+\item In the exceptional case, the field contains a primitive cube root of unity. For every pairing the forms are pairwise independent, with a common kernel line. The six pairings give six distinct kernel lines.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Writing the forms as rows gives determinant
+\[
+ F_{1,\sigma(0)}F_{2,\sigma(1)}F_{0,\sigma(2)}
+ -F_{2,\sigma(0)}F_{0,\sigma(1)}F_{1,\sigma(2)} .
+\]
+As \(\sigma\) runs through one parity these differences compare the three pairs of products in that parity. If the three products are not equal, at least two differences are nonzero.
+
+Each product is taken without its permutation sign. For an exceptional matrix with values \(c_+,c_-\), its determinant is \(3(c_+-c_-)\ne0\). A nonzero parity class uses all nine entries, so all entries are nonzero. Scale rows and columns to make the first row and column all ones. If the remaining square is \(\left(\begin{smallmatrix}a&b\\ c&d'\end{smallmatrix}\right)\), the equalities give \(ad'=b=c\) and \(bc=a=d'\). Hence \(a^3=1,\ a\ne1\). With \(\omega=a\) we have the Fourier matrix \(F_{ij}=\omega^{ij}\).
+
+Every pairing has the form \(\sigma(i)=u+vi\) over \(\mathbf Z/3\), with \(v=\pm1\). Each form vanishes on a different coordinate axis and has two nonzero coefficients. They are pairwise independent. Substitution gives their common kernel
+\[
+ K(1,\omega^{u+2v},\omega^{2u+2v}).
+\]
+The two exponents recover \(u,v\). Undoing the common coordinate change preserves distinctness of the six lines.
+\end{proof}
+
+\subh{Two consequences}
+First, given any third basis one can choose a pairing for which the three forms have rank at least two and their evaluation on that basis has a nonzero permutation product. In the independent case use the determinant. Otherwise choose a kernel line different from all three given lines. Each row has nonempty support, any two rows together meet at least two columns, and all three meet every column. Hall's theorem applies.
+
+Second, in the original coordinates the three column lines of an exceptional matrix form one orbit
+\[
+ \{Kz,K\Lambda z,K\Lambda^2z\},\qquad \Lambda=\operatorname{diag}(1,\omega,\omega^2).
+\]
+The row scalings commute with \(\Lambda\). The other primitive root gives the same orbit, so any one line determines the triple.
+
+\newpage
+\parthead{4}{Choosing the first three rows}
+\subh{Subspace coefficient}
+The roles \(E,F,B\) can be fixed in advance for this factor. Pair the first two subspace bases by the first consequence of Lemma~\ref{pair}, using the subspace basis of \(B\) as the third. Denote the three forms by
+\[
+ L=[P,r,-],\qquad M=[Q,s,-],\qquad N=[X,Y,-].
+\]
+Their order is at our disposal. Alternating \(H_T\) over the future triple \((a_0,a_1,a_2)\) gives its determinant times
+\begin{equation}\label{sub}
+ L(b_2)\big(N(b_0)M(b_1)+N(b_1)M(b_0)\big).
+\end{equation}
+Indeed, for fixed \(b_0,b_1\), the difference of \(\Delta\) and its value with \(a_0,a_1\) exchanged is
+\[
+ [b_0,X,Y][b_1,a_0,a_1]+[b_1,X,Y][b_0,a_0,a_1].
+\]
+This follows by expanding in coordinates with \(b_0,b_1\) first. Multiply by \(M(a_2)\) and sum cyclically in the three \(a\)'s to obtain~\eqref{sub}.
+
+In fact we may keep \(N\) fixed. If every ordering of the \(b\)'s gave zero for both choices of \(L,M\), the six permutation products of the evaluation matrix would change sign under each of the transpositions exchanging \(N\) with one of the other two forms. These generate \(S_3\). At least one product is nonzero, so all are. The products of the three even terms and of the three odd terms both equal the product of all nine entries. In characteristic different from two they would be negatives of each other, a contradiction. In characteristic two all terms would coincide. Cancelling their common entry in a pair differing by a transposition forces every two-by-two minor to vanish, contradicting rank at least two.
+
+\subh{Quotient coefficient}
+If two of the first three quotient bases share a line, let one of these play \(B\). Otherwise choose \(B\) arbitrarily. Assign \(E,F\) in either order. Pair \(E,F\) and put one pair in the positions \(x,y\) of the table. The other two forms are \(D(d,g,-),D(e,\ell,-)\). We use pairings in which these are independent and write \(Kt\) for their common kernel. It suffices to have \(\Psi_{ijk}(t)\ne0\). Indeed, the three linear forms in \(R,S,Z\) are then independent, so \(\Alt H_U\) is a nonzero determinant multiple.
+
+Use the quotient basis of \(B\) as coordinates, and write \(\psi_{ijk}=\Psi_{ijk}(t)/(\det B_U)^2\), with \(B_U\) the coordinate matrix of that basis before this change. Direct expansion gives
+\begin{align}
+ \psi_{ijk}&=x_k y_i t_j+x_i y_j t_k-2x_k y_j t_i,\label{psi}\\
+ \psi_{ijk}-\psi_{ikj}&=\det[x,y,t]+t_i(x_j y_k-x_k y_j)\qquad (ijk\text{ even}).\label{diff}
+\end{align}
+The determinant in~\eqref{diff} is in the new coordinates.
+
+\newpage
+\parthead{5}{The quotient choices and the order of play}
+\subh{Independent normals}
+Suppose first that \(E,F\) are nonexceptional relative to each other. Take either of two distinct pairings with independent forms from Lemma~\ref{pair}. For any choice of \(x,y\) we have \(\det[x,y,t]\ne0\), since the third form does not kill \(t\). Over a field of characteristic different from two, the three cyclic instances of~\eqref{psi} starting at \(012\) sum to \(2\det[x,y,t]\). Thus some ordering works.
+
+In characteristic two, suppose all choices fail. For every such pair \(x,y\), all six instances of~\eqref{psi} then vanish. They compare the three products of each parity for \([x,y,t]\), which must therefore be exceptional. In particular no line of \(E\) or \(F\) can be a line of \(B\), because every entry of an exceptional matrix is nonzero. By our choice of \(B\), the three bases are pairwise disjoint as sets of lines. Indeed any shared line would have led us to designate one of the sharing bases as \(B\).
+
+Choose an \(E\)-line with different \(F\)-partners under the two pairings. The orbit described in Section 3 contains this line and both partners. Under the first pairing, the second partner was matched to a different \(E\)-line. Its orbit must be the same one. This puts four distinct lines in a three-element orbit, a contradiction.
+
+\subh{Exceptional normals}
+Suppose instead that \(E,F\) are exceptional. Choose one of the six pairings whose common kernel \(Kt\) is not a coordinate line of \(B\). Each choice of \(x,y\) now gives the same kernel and \(\det[x,y,t]=0\). If all choices failed,~\eqref{diff} would force the normal of each pair to vanish in every coordinate where \(t\) is nonzero. There are at least two such coordinates, so these three forms would span at most a line, contrary to Lemma~\ref{pair}. This completes the quotient argument.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose quotient orders first, then subspace orders with the same roles. Only the first three bases have been used. Place those rows by the table, undo their role names and permute the columns together to restore the first row. Record the corresponding positions for the future row \(A\).
+
+When \(A\) arrives, choose an order with nonzero factor for each of its triples. This is possible because the two alternating coefficients were already nonzero, and these choices concern disjoint labels. By~\eqref{factor} and the projection argument, the actual placement has \(h\ne0\). Apply Lemma~\ref{parity} to the last two rows. Every choice uses only the current and earlier inputs. All required nonzero coefficients persist after extending the field.
+\end{proof}
+
+\subh{Selection cost}
+For each assignment of the three roles, the two order searches have at most \((3!)^3\) candidates each. One can evaluate the alternating coefficients on coordinate triples. At the fourth step it suffices to test at most six orders per factor. For the last two steps, at most 360 permutations of the prescribed parity and 720 final assignments suffice.
+
+\newpage
+\parthead{6}{Full online placement and scope}
+\begin{proof}[Proof of Theorem~\ref{online}]
+Assign the four adapted bases the roles \(E,F,B,A\) in arrival order. Fix \(E\) in its original order and record a column renaming that interprets it in the table, choosing any orders of its two triples. When \(F\) arrives, in each of \(U,T\) choose a pairing with independent normals. Lemma~\ref{pair} allows this because there is no primitive cube root. Place \(F\) accordingly. The pairs used in the first two rows of the table are now fixed.
+
+On arrival of \(B\), in the quotient use the already chosen \(x,y\). The three normals are independent. Thus \(\det[x,y,t]\ne0\) and some \(\psi_{ijk}\) is nonzero. In characteristic two, vanishing for every order would give the excluded exceptional matrix. In the subspace the evaluation matrix is invertible. Section 4 gives an order of the \(b\)'s, possibly requiring that \(L,M\) be interchanged.
+
+To implement this interchange, exchange \(P,Q\) and \(r,s\) in the table and then interpret the whole table with columns 2 and 3 exchanged. The two changes cancel on the already placed rows \(E,F\). They leave the quotient calculation in table order intact. In physical positions \(B\) now uses \((b_0,b_1,B_i,b_2,B_k,B_j)\), and \(A\) will use \((R,S,a_2,Z,a_0,a_1)\), before the original column renaming. The value of \(h\) is invariant under the common column swap. Complete the remaining three steps as in Theorem~\ref{main}.
+\end{proof}
+
+\subh{Why a split alternation is useful}
+The two independent alternations in the fourth row have a purpose. Over a field of characteristic two a single alternation over all six positions of that row would vanish identically, even for an arbitrary placement of the first three rows.
+
+To see this, expand the first three rows into coordinate vectors and alternate the fourth. It suffices to test a coordinate basis for the fourth row. A repeated coordinate in a column gives zero. Balance as in Section 2 requires each coordinate to occur three times among the first three rows. Join a column to its three missing coordinates. The resulting graph is simple cubic bipartite. Each fourth permutation with no repeated coordinate in any column selects a perfect matching. What remains is a disjoint union of \(c\) even cycles. The contribution to \(h\) counts decompositions of this union into two perfect matchings, unordered, so is \(2^{c-1}\) modulo two.
+
+Summing over the first matching counts each unordered decomposition of the cubic graph into three perfect matchings three times. This number is even by Ercan~\cite[Proposition 50]{E}, since signs disappear modulo two. This obstruction concerns the full alternating sum. It places no such restriction on a particular ordering or on the separate alternations of Section 2.
+
+
+\subh{A positive example with only two incidences}
+In characteristic two suppose the first three rows each use the same three lines in \(T\) and the same three lines in \(V/T\), with arbitrary lifts. After scaling, place their graded coordinates as \(012345,123450,234501\), with \(T\) last. Pin two actual \(T\)-labels \(x,y\) of row four in columns \(0,j\), and alternate the other four. Let \(W\) be the span of the four unpinned labels. Since \(V=\langle x,y\rangle\oplus W\), we have \(T=\langle x,y\rangle\oplus(W\cap T)\) with \(W\cap T=Kz\). Choose the same basis of \(W\) for both \(j=1,4\), consisting of \(z\) and three vectors projecting to the quotient axes. Alternation changes both sums by the same nonzero factor. Section 2 now removes all lifts. Write \(F_j\) for this normalized sum. Then \(F_1+F_4=\det_T[x,y,z]\). By balance only permutations of \(345\) need checking. In lexicographic order the counts of six-cycles among the \(24\) orders for \(j=1,4\) respectively are
+\((1,0),(1,0),(0,1),(3,0),(0,1),(1,0)\), using the missing-pair rule above. Thus at least one ordering works, since \(x,y,z\) are independent.
+
+
+\newpage
+\parthead{7}{A limitation of a fixed initial placement}
+The projection argument for Theorem~\ref{main} uses all three prescribed incidences of the fourth basis. Even a placement with a nonzero split alternation can lose the \(h\)-certificate when only two labels of that basis lie in \(T\).
+
+\subh{An explicit example}
+Use the field of four elements, with \(\omega^2+\omega+1=0\). Write a string of digits for a list of standard basis vectors, indexed from zero. Take \(T=\Span(e_3,e_4,e_5)\) and place the first three bases in these orders.
+\[
+                 E=013452,\qquad F=124503,\qquad B=435021 .
+\]
+This is the pattern of Section 2. The first order can be restored to the identity by permuting all columns together. For any fourth row \((v_0,\dots,v_5)\), write \(x_{ij}\) for coordinate \(i\) of \(v_j\). Let \(g\) cycle \(1,2,3\) in that order and fix \(0,4,5\). Then
+\begin{equation}\label{ob}
+ h=\sum_{a\in\mathcal R}\left(\prod_{j=0}^5x_{a_j,j}
+                       +\prod_{j=0}^5 x_{g(a_j),j}\right),
+ \quad
+ \mathcal R=\left\{\begin{array}{lll}
+ 201345,&240135,&250134,\\
+ 251340,&501234,&541230
+ \end{array}\right\}.
+\end{equation}
+Indeed, in a coordinate expansion, the fourth row must use every axis exactly once by balance. The allowed digits in its six positions are respectively
+\[
+                  235,\quad045,\quad012,\quad123,\quad134,\quad045 .
+\]
+There are eighteen permutations with these restrictions. The missing pairs after the fourth row form a degree-two multigraph on the axes, with one labelled edge per column. A nonzero contribution requires a decomposition into two perfect matchings, counted modulo two up to swapping the matchings. Only a single six-cycle contributes. The six excluded strings are
+\[
+       240315,\quad250314,\quad301245,\quad351240,\quad502134,\quad542130 .
+\]
+This gives~\eqref{ob}. Of its twelve strings just \(201345\) uses \(0,1,2\) in the first three positions. Therefore the signed sum over the two blocks of size three, tested on the coordinate basis, equals one. By Section 2 this prefix accepts every adapted fourth basis.
+
+\subh{Dropping one incidence}
+Now take the ordered fourth basis
+\[
+  (e_0,z_0,z_1,z_2,e_4,e_5),\qquad z_r=e_1+\omega^r e_2+\omega^{2r}e_3 .
+\]
+The \(z_r\) form a basis of their three-space by the Vandermonde determinant. Only \(e_4,e_5\) lie in \(T\). For every permutation, the two products within each parenthesis in~\eqref{ob} are either both zero or equal. In the latter case applying \(g\) multiplies their three Fourier entries by a total factor \(\omega^{0+1+2}=1\). Thus all \(720\) values vanish.
+
+This does not rule out sequential completion. Even the \(h\)-test succeeds on the same inputs after changing the first three orders to \(012345,123450,234501\). The fourth order of original indices \(145023\) gives \(h=\omega^2\) by direct substitution.
+
+
+\newpage
+\parthead{8}{An all-field online construction}
+We now remove the field restriction in Theorem~\ref{online}. This second proof uses a different placement. Its exceptional case is certified by seven explicit polynomial identities in Section 10.
+
+\begin{thm}\label{full}
+Given the three-space \(T\) in advance, one can place six bases irrevocably, one at a time, over any field so that each column is a basis. The first four must be adapted to \(T\), the last two are arbitrary, and the first basis keeps its original order. One can prescribe either parity for the fifth permutation. Successive field extensions are allowed at every step.
+\end{thm}
+
+\subh{A second placement table}
+Write \(E,F,B,A\) for the four adapted rows in order of arrival. Primes denote \(T\)-vectors. Unprimed letters represent the projections of the actual outside labels. In either space put \([abc]=\det(a,b,c)\). Label columns from zero.
+\[
+ \begin{array}{c@{\qquad}cccccc}
+ \toprule &0&1&2&3&4&5\\ \midrule
+ E&e&g'&f&g&f'&e'\\
+ F&d'&u&c'&v&b'&w\\
+ B&w'&v'&b&u'&c&d\\
+ A&z'&x'&y'&x&y&z\\ \bottomrule
+ \end{array}
+\]
+Always compute \(h\) in the corresponding concatenated coordinates with standard volume. For this table,
+\begin{equation}\label{second}
+ h=-HH',\qquad
+ H=[gvx][wdz]\big([fbe][cyu]+[fbu][cye]\big),
+\end{equation}
+where \(H'\) primes every letter. In particular the second and third triples in \(H\) belong to \(F,B\), while in \(H'\) they belong to \(B,F\). To see the sign, write \(\iota_rD=D(r,-,-)\) for either volume form. The six column forms in order are
+\[
+\begin{array}{ll}
+ -[w'd'z']\iota_eD_U,&-[g'v'x']\iota_uD_U,\\
+ -[fb{-}]\wedge[c'y'{-}],&-[gvx]\iota_{u'}D_T,\\
+ {}[cy{-}]\wedge[f'b'{-}],&-[wdz]\iota_{e'}D_T .
+\end{array}
+\]
+As in Section 2, take the triple containing column 2. The two pure forms are chosen independently, one from each grade. The five minus signs give~\eqref{second}.
+
+\subh{Outside characteristic two}
+Use \(e,f,g\) and \(e',f',g'\) as the coordinate bases. Keep the first row in its given order and name its columns by the table. This convention applies in every characteristic. Alternate \(H\) over its last three triples \((u,v,w),(b,c,d),(x,y,z)\). Its coefficient is \(-4\), as verified below. The primed alternation has the same coefficient, since alternations in disjoint triples commute. Thus, in letter order, the six alternations of \(h\) have coefficient \(-16\).
+
+To play a row, evaluate the remaining alternations on coordinate bases. The nonzero alternating sum over the incoming row is the previous nonzero coefficient times its two basis determinants. Choose a term that keeps the residual coefficient nonzero. This fixes the row before the later bases are known. Continuing through \(A\) gives \(h\ne0\), and Lemma~\ref{parity} applies.
+
+\newpage
+\parthead{9}{The coefficient and the second move}
+\subh{Integer calculation for Section 8}
+For clarity, write the triples in letter order, including in the primed copy. The first summand of \(H\) contributes zero to the full alternation. The two brackets \([wdz]\) and \([cyu]\) contain one letter each of the three alternating triples. Swap \(w,u\), \(d,c\), \(z,y\) simultaneously. The brackets exchange up to cyclic order and the sign reverses.
+
+In the second summand test the last three triples on the coordinate basis. In the following table digits refer to coordinate indices, and the final column includes the three permutation signs.
+\[
+\begin{array}{cccc}
+ \toprule uvw & bcd & xyz & \text{signed term}\\ \midrule
+ 012&210&021&-1\\
+ 201&012&120&-1\\
+ 210&012&021&-1\\
+ 210&021&012&-1\\ \bottomrule
+\end{array}
+\]
+A bracket must use all three digits. In \([gvx],[wdz],[fbu],[cye]\), each of the four triples is absent from a different bracket. In the two brackets with both \(E,F\), call the two \(E\)-digits \(0,1\) temporarily. The \(F\)-digits must be \((1,0),(1,2)\) or \((2,0)\). The remaining digit of each bracket is forced. The first option leaves two ways to complete the other two brackets, and each of the others leaves one. This proves the count. In the code, ordering each actual triple by increasing column reverses the first three primed triples, including the first coordinate frame, up to cyclic order. The total in that convention is \(+16\) with the first-row coordinates in increasing column order, as checked in \texttt{layout.py}.
+
+\subh{Characteristic two}
+Use indices \(0,1,2\) within either grade. After the first row is fixed, view the second triple in each grade in the corresponding first basis. Call it ordinary if it is not exceptional in Section 3. Let \(P\) denote the coefficient after alternating \(H\) in \(x,y,z\), computed by evaluating on the coordinate basis. In \(T\) use \(P'\) with the physical roles of \(F\) and \(B\) as in the table.
+
+In an ordinary grade let \(u,v,w\) now denote the ordered \emph{physical second} triple in that grade, thus \(b',c',d'\) in \(T\). Alternating also the physical third triple gives respectively
+\begin{equation}\label{ordinary}
+ U:\ u_1v_0w_2+u_2v_1w_0,\qquad
+ T:\ u_2v_1w_0+u_0v_2w_1 .
+\end{equation}
+For a direct check, fix the second coordinate triple in lexicographic permutation order. Counting nonzero products in the two summands of \(H\) separately over the \(6^2\) remaining orders and adding gives \(2,0,1,0,2,3\) in \(U\), and \(2,1,0,0,2,3\) in \(T\). Repeated indices vanish by balance. Reduce these counts modulo two. Each expression compares two products of the same parity. The six orders compare every pair within each parity. Choose an order giving a nonzero coefficient, independently in each ordinary grade.
+
+In an exceptional grade use Section 3 to normalize the second triple to Fourier order. Coordinate changes and rescaling labels preserve vanishing, since every term uses each label once and is a product of four determinants in its grade. Such normalization is only for calculation. When both grades are exceptional choose the same root in both, interchanging the last two Fourier columns if necessary. Place the actual second row in the selected orders.
+
+\newpage
+\parthead{10}{A common choice on the third move}
+After the third basis arrives read the same fixed rows in four ways. The map in each row below sends virtual column numbers \(0,\ldots,5\) to the fixed table positions of Section 8, before undoing the initial naming. For the last two choices also exchange the virtual roles of the first two rows.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+\toprule i&\text{first two roles}&\text{column map}\\\midrule
+0&E,F&012345\\
+3&E,F&250341\\
+4&F,E&105342\\
+7&F,E&521340\\\bottomrule
+\end{array}
+\]
+These maps preserve the two required grade patterns and leave the physical rows untouched. In particular at 4 the virtual first triples are \((u,w,v)\) and \((c^{\prime},b^{\prime},d^{\prime})\). One common map must work in both grades. An index works in a grade if some order of its third triple gives nonzero \(P\) or \(P'\), respectively. Ordinary grades work at 0 and 3. Interchanging both column pairs \(0,2\) and \(1,5\) leaves~\eqref{ordinary} unchanged when read in the new first basis.
+
+\subh{Seven polynomial certificates}
+For an exceptional grade, set the first triple to the coordinate basis and the second to \((1,1,1),(1,\omega,\omega^2),(1,\omega^2,\omega)\), with \(\omega^2+\omega+1=0\). Keep this coordinate system at every index, even when the row roles change. Let \(P_i(X,Y,Z)\) be the grade coefficient in the virtual table with physical third vectors \(X,Y,Z\) filling \(b,c,d\) in \(U\) or \(u',v',w'\) in \(T\), in that order. Write \(abc\) for \(X_aY_bZ_c\), and put \(\bar{\omega}=\omega^2\). For each row below, the sum over all six simultaneous permutations of \(X,Y,Z\) in \(P_i L_i+P_j L_j\) is \(\det[X,Y,Z]^2\).
+\[
+\begin{array}{c@{\quad}c@{\quad}ll}
+\toprule &ij& L_i & L_j\\\midrule
+ U&03&102+\bar{\omega}\,121+\omega\,200+210&\omega\,020+120+\bar{\omega}\,211\\
+ U&04&021+102&210\\
+ U&07&020+\bar{\omega}\,100+102+\omega\,210&\omega\,002+100+\bar{\omega}\,120\\
+ U&34&\omega\,011+012+\omega\,121+\omega\,201&\bar{\omega}\,011+\bar{\omega}\,021+\bar{\omega}\,112\\
+ U&37&012+120&201\\
+ T&03&\omega\,021+102+201&012+021+\bar{\omega}\,201\\
+ T&47&012+021+122+211&102+\bar{\omega}\,112+\omega\,121+201+221\\\bottomrule
+\end{array}
+\]
+For example the \(U,04\) row asserts that symmetrizing \(P_0(X_0Y_2Z_1+X_1Y_0Z_2)+P_4X_2Y_1Z_0\) gives the square. These finite identities can be checked by expansion. Evaluate \(P_i\) on the 27 ordered triples of coordinate vectors to read its trilinear coefficients. Multiply by the listed monomials, permute the three sets of variables, and add. Of the \(6^3=216\) coefficients of multidegree \((2,2,2)\), precisely the six squares of permutation monomials have coefficient one. The rest vanish. The program \texttt{layout.py} checks every coefficient. These are identities over \(\mathbf F_4\), hence hold over every extension. 
+
+Thus no listed pair can fail simultaneously. With at most one exceptional grade, 0 or 3 works in both. If both are exceptional and 0 and 3 both work in \(U\), take one working in \(T\). Otherwise 4 and 7 both work in \(U\) by the cross pairs. One works in \(T\). Fix this common map and place the third row. The two nonzero coefficients permit the independent fourth-row choices. Lemma~\ref{parity} completes the proof of Theorem~\ref{full}.\hfill\qedsymbol
+
+\newpage
+\parthead{11}{Comparison and open questions}
+\subh{What is already known}
+Bollen and Draisma~\cite[Theorem 2.2]{BD} prove full online placement for arbitrary bases when the field characteristic does not divide the signed Latin-square difference. At order six the difference is \(199065600=2^{15}3^5 5^2\)~\cite{AT}. Thus ordinary online existence in characteristic zero and prime characteristics at least seven is known even without the incidence condition. The numerical criterion is silent in characteristics two, three and five. In the notation of their Remark 3.1 the last two alternating contractions yield \(2h\) up to sign. In these known cases their argument therefore also gives a nonzero \(h\), so Lemma~\ref{parity} yields either fifth parity.
+
+Ercan~\cite[Theorems 28 and 29]{E} gives online constructions for bases adapted to a flag. Our single subspace gives two successive dimensions \(3,3\). The increments exceed two, and \(3+1\) is not prime. For the alternative signed-count condition of Theorem 29 with two late rows, the two late vertices of each grade graph have the same three neighbours. Exchanging them negates each of the three matching signs in a decomposition, so its product changes sign. The signed sum vanishes over the integers. An approach via a common complete flag~\cite[Proposition 15.8]{ES} would require additional incidences. In the example on page 1 there is no common adapted plane either, since the supports of any two columns of \(\operatorname{diag}(H,H)\) together use at least three axes.
+
+\subh{Remaining limitations}
+The initial incidence condition is strong. Over every field, can one place the first three adapted bases together to accept every fourth basis with just one member in \(T\)? Section 7 rules out one fixed choice for the \(h\)-test even with two members in \(T\). We make no claim to unrestricted Rota placement or to an exchange path with controlled intermediate column ranks.
+
+\subh{Checking the argument}
+Use Python 3.10 or later with assertions enabled. Run \texttt{python -B check.py} for the first factorization and parity sums, then \texttt{online.py} and \texttt{obstruction.py} the same way. Run \texttt{python -B layout.py} to check the integer sum, the seven exceptional identities coefficient by coefficient, and all four column maps on labelled examples. Compile the source twice with pdfLaTeX.
+
+\begingroup
+\renewcommand{\refname}{\sffamily\large\color{sea}References}
+\small\begin{thebibliography}{4}\setlength{\itemsep}{.3em}
+\bibitem{BD} G.~P. Bollen and J. Draisma, \emph{An online version of Rota's basis conjecture}, J. Algebraic Combin. 41 (2015), 1001--1012, \href{https://arxiv.org/abs/1312.5953}{arXiv:1312.5953}.
+\bibitem{E} E. Ercan, \emph{Rota's basis conjecture in dimension and characteristic \(p\)}, \href{https://arxiv.org/abs/2612.11136}{arXiv:2612.11136}, 2026.
+\bibitem{ES} E. Ercan, \emph{Linear saturation for Rota's basis conjecture in every rank, and two copies in almost every even rank}, \href{https://arxiv.org/abs/2612.11180}{arXiv:2612.11180}, 2026.
+\bibitem{AT} E.~W. Weisstein, with contributions by J. Vos Post, \emph{Alon--Tarsi Conjecture}, \href{https://mathworld.wolfram.com/Alon-TarsiConjecture.html}{MathWorld}, table of signed counts, order six.
+\end{thebibliography}
+\endgroup
+\vfill
+{\small\color{ink}\textbf{Draft and disclosure.} OpenAI systems assisted substantially with discovery, proof development, writing and the companion computations. Theorem~\ref{full} uses computer-assisted polynomial identities in the exceptional case. All seven certificates are printed in Section 10. Independent human review and novelty assessment are pending. No priority claim is made.}
+
+\end{document}
