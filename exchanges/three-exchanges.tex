@@ -1,0 +1,155 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=23mm,bottom=24mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{19,54,78}
+\definecolor{sea}{RGB}{0,104,106}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\rk}{\operatorname{rk}}
+
+\newcommand{\subhead}[1]{\par\medskip\noindent\textbf{\color{sea}#1.}\enspace}
+\newcommand{\titleline}[1]{\par\noindent{\LARGE\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\kicker}[1]{\par\noindent{\small\sffamily\bfseries\color{sea}#1}\par\medskip}
+\newcommand{\stopmark}{\hfill\(\square\)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.4em}
+\pagestyle{myheadings}
+\markright{\sffamily\small\color{ink}Three exchanges for rainbow bases\qquad/\qquad Research draft}
+\linespread{1.045}\raggedbottom
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pdfinfo{/Title (Three exchanges for rainbow bases) /Subject (AI-assisted research draft on Rota's basis problem)}
+\begin{document}
+\thispagestyle{empty}
+\kicker{MATROID THEORY \quad / \quad 18 DECEMBER 2026 \quad / \quad DRAFT}
+{\huge\bfseries\color{ink}Three exchanges for rainbow bases\par}
+\vspace{2mm}
+{\large\color{sea}A local theorem for Rota's basis problem}\par
+\smallskip\hrule\medskip
+Let \(M\) have rank \(n\ge2\). Arrange \(n\) labelled bases as the rows of an \(n\times n\) array. A set is \emph{rainbow} if it uses at most one occurrence from each row. Repeated elements may be replaced by parallel copies, so the rows are disjoint. A move exchanges two current entries in one row. Rota's question is whether row permutations can make all columns bases.
+
+\subhead{Theorem 1}
+Suppose every rainbow set of size \(n-1\) is independent. From any placement with \(b>0\) dependent columns there is a sequence of at most three moves that reduces their number, without increasing it at any step. If \(b\ge2\), two moves suffice. The whole array can be completed in at most \(\boldsymbol{b+2}\) moves. For every \(n\ge5\) there are paving examples with \(b=1\) requiring three moves, even with no constraint on intermediate placements.
+
+Call a basis column \emph{good} and any other column \emph{bad}. A \emph{full circuit} is a column whose entire set of \(n\) entries is a circuit. Let \(g\) count good columns, \(f\) count full circuits, and put
+\[
+                    D=\sum_{\text{columns }J}(n-\rk J).
+\]
+The key step uses only a \emph{single} column whose entire set is a circuit. When an attempted swap moves the defect to another column, we test that column against a third. Failure would confine an input basis to a flat of rank at most \(n-1\).
+
+\subhead{Theorem 2}
+Whenever \(f>0\), at most three moves strictly improve \((g,-f)\) in lexicographic order. The moves can be chosen to keep \(g\) nondecreasing and \(D\) nonincreasing. If \(D=1\) and the dependent column is a full circuit, at most three moves either complete the array or transfer the defect to a column with a smaller circuit.
+
+\subhead{Scope}
+For \(n\ge3\), Geelen and Humphries [1] allow different paving matroids at different destinations. For one matroid their hypothesis makes every \((n-1)\)-set independent. Theorem 1 concerns only rainbow sets. Page 5 compares a recent split-matroid result [2]. Theorem 2 also applies outside that class, but the reduction can stop with smaller circuits. It does not establish the unrestricted conjecture.
+
+\subhead{A necessary condition for failure}
+If there is no solution, maximize the number of basis columns and then minimize the number of full circuits. Every remaining bad column must contain a rainbow circuit of size at most \(n-1\), by Theorem 2.
+
+\smallskip
+{\small\color{ink}\textbf{Status.} Unsigned draft. OpenAI systems assisted with discovery, proofs, writing and code. The proofs do not depend on the tests. External review and priority assessment are pending.}
+\newpage
+
+\kicker{PROOF OF THEOREM 2 \quad / \quad PART I}
+\titleline{What one failed exchange forces}
+Write \([n]=\{1,\ldots,n\}\) and \(J_A=\{j_i:i\in A\}\) for entries of a column \(J=(j_i)\) indexed by a set of rows \(A\). Abbreviate \(J\setminus\{j_i\}\) to \(J-i\), and similarly for several indices. For a basis column \(Y\) put \(H_i^Y=\cl(Y-i)\). We use the elementary identity
+\[
+             \bigcap_{i\in A} H_i^Y=\cl(Y_{[n]\setminus A}).
+             \tag{1}
+\]
+Indeed, membership in the closure of a subset of a basis means that the unique minimal support in the basis is contained in that subset. For a nonbasis element this support comes from the fundamental circuit. For a basis element it is its singleton. The same rule holds inside a flat with its own basis.
+
+In proving Theorem 2, a move is called neutral if it leaves \(g,f,D\) unchanged. Each time we start a different sequence below we use the same original array unless indicated otherwise.
+
+Suppose no permitted improvement of length at most three exists. Fix a full circuit \(X\) and put \(H=\cl X\), a hyperplane. If another bad column has \(z_i\notin H\), exchanging it with \(x_i\) makes \(X\) good. The other column loses at most one unit of rank, giving the required improvement. Hence all other bad columns lie in \(H\).
+
+\subhead{Pair rule}
+For a good \(Y\) let \(S=\{i:y_i\notin H\}\) and \(T=[n]\setminus S\). In particular \(S\ne\varnothing\). We claim
+\[
+ \begin{split}
+ i\in S&\ \Longrightarrow\ x_i\in H_i^Y,\quad
+                           x_i\notin H_j^Y\quad(j\ne i),\\
+ t\in T&\ \Longrightarrow\ x_t\in\cl(Y_T).
+ \end{split}                                                    \tag{2}
+\]
+For the first line swap \(i\) between \(X,Y\). Column \(X\) becomes good, so the modified \(Y\) must be a full circuit. Otherwise we have already improved. Its closure is \(H_i^Y\), and every proper subset is independent. This proves the first line by (1).
+
+For the second line start with the same exchange at \(i\in S\), then swap \(t\in T\). If \(x_t\notin H_i^Y\), the modified \(Y\) becomes a basis, since deleting \(y_t\) from the full circuit leaves a basis of \(H_i^Y\). The other column contains \(n-2\) independent original entries of \(X\) and exactly one outsider \(y_i\). Its rank is at least \(n-1\), and it cannot be a full circuit. This improves \((g,-f)\), with no increase in \(D\). Thus \(x_t\in H_i^Y\) for every \(i\in S\), proving (2). In particular
+\[
+                         \cl X_T=\cl Y_T                                      \tag{3}
+\]
+because \(X_T\) is a proper subset of a circuit and \(Y_T\) is independent. Both have rank \(|T|\).
+
+\subhead{Move budget}
+Rule (2) costs at most two moves, so it also applies after one neutral exchange that transfers a full circuit to another column.
+
+\newpage
+\kicker{PROOF OF THEOREM 2 \quad / \quad PART II}
+\titleline{Confining an entire input basis}
+Every row has a label outside \(H\), and all those labels occur in good columns. There are fewer than \(n\) good columns. Choose \(Y\) with \(|S|\ge2\). As in the paving setting of [2, Lemma 7.1], equality is impossible. Indeed, if \(S=\{i,j\}\), then \(H_i^Y\) contains \(\cl Y_T\) and \(y_j\notin H\), hence \(H_i^Y\cap H=\cl Y_T\). Here two distinct hyperplanes containing a common rank-\((n-2)\) flat intersect in that flat. Now \(x_i\in\cl X_T\) by (2)--(3), contrary to the circuit property. We may take \(|S|\ge3\). Fix \(i\in S\).
+
+\subhead{Outside labels}
+Take \(z_i\notin H\) in row \(i\) from another good column \(Z\). First exchange \(i\) between \(X,Z\). The new bad column is a full circuit spanning \(H_i^Z\), with entry \(x_i\) in row \(i\). We have \(y_i\notin H_i^Z\). Indeed, if it were inside, the second line of (2) for this circuit against \(Y\) would put \(x_i\) in some \(H_\ell^Y\) with \(\ell\ne i\), contradicting the original first line of (2).
+
+Return to the original array. For each \(j\in S\setminus\{i\}\), exchange \(j\) between \(X,Y\). The new full circuit spans \(H_j^Y\) and has entry \(y_i\) in row \(i\). If \(z_i\notin H_j^Y\), swapping row \(i\) with \(Z\) now repairs both columns since \(y_i\notin H_i^Z\). By (1), every outside label of row \(i\), including \(y_i\), belongs to \(\cl(Y_T\cup\{y_i\})\).
+
+\subhead{Inside labels}
+Fix \(j\in S\setminus\{i\}\). For each \(k\in S\setminus\{i,j\}\), exchange rows \(j,k\) in that order between \(X,Y\), starting afresh. The first move is neutral. The second repairs \(Y\) since \(x_k\notin H_j^Y\). The new \(X'\) contains the \(n-2\) retained independent labels and an outsider, so has rank at least \(n-1\). It must be a full circuit, or we have improved. Its flat intersects \(H\) in \(\cl(X\setminus\{x_j,x_k\})\), as it contains \(y_j\notin H\).
+
+An inside label \(z_i\ne x_i\) in row \(i\) comes from a column \(Z\) untouched by these two moves. If \(z_i\notin\cl X'\), swapping it with \(x_i\) repairs \(X'\). For bad \(Z\) this already improves. For good \(Z\), the original second line of (2) gives \(x_i\in H_\ell^Z\) for some \(\ell\ne i\). Hence \(Z-i+x_i\) cannot be a full circuit. Again this improves, with at most one rank lost in \(Z\). Therefore all inside labels lie in \(\cl(X\setminus\{x_j,x_k\})\). Intersect over \(k\) in the basis \(X-j\) of \(H\). By (1) the intersection is \(\cl(X_T\cup\{x_i\})\).
+
+By (3) all of row \(i\) lies in \(\cl(X_T\cup\{x_i,y_i\})\), of rank at most \(n-|S|+2<n\). This contradicts the row being a basis and proves Theorem 2.\stopmark
+
+\newpage
+\kicker{CONSEQUENCES AND SHARPNESS}
+\titleline{The three-move bound is attained}
+Under the hypothesis of Theorem 1, \(D=b=f\). Every bad column is a full circuit. An improvement in Theorem 2 therefore increases \(g\).
+
+\subhead{Paying for two repairs}
+We adapt the argument of [2, Lemma 4.1] for paving matroids. Suppose two bad columns span different hyperplanes \(H,K\). Some row has both entries outside \(H\cap K\). Otherwise we could take one label there from each of \(n-1\) rows, contradicting independence since \(\rk(H\cap K)\le n-2\). Swapping that row repairs both columns.
+
+If \(b\ge2\) and all bad columns span \(H\), some good column has at least two outsiders by counting rows. Exchange one with a bad column, repairing it. If the donor becomes bad it still contains an outsider, so its hyperplane differs from \(H\). An untouched bad column spans \(H\). One more move repairs both.
+
+While \(b\ge2\), each round thus removes at least as many bad columns as it uses moves. The last bad column costs at most three moves by Theorem 2. This gives \(b+2\) in total. The last round can be found by testing all words of length at most three, retaining only paths on which \(D\) never increases.
+
+\subhead{Lower bound for every \(n\ge5\)}
+Start with \(n^2\) distinct labels. Let \(B_i\) denote row \(i\). Name the initial columns \(X,A_1,\ldots,A_{n-1}\), writing \(a_i\) for the row-\(i\) entry of a column \(A\ne X\). Prescribe the following blocks for all such \(A\) and all indicated indices.
+\[
+ X,\qquad F_{A,i}=(A\cup B_i)\setminus\{a_i\},\qquad
+ C_{A,ij}=(X\setminus\{x_i,x_j\})\cup\{a_i,a_j\}\quad(i<j).
+\]
+Any two different blocks meet in at most \(n-2\) labels. Two \(F\) blocks meet in at most \(\max(n-2,2)\), two \(C\) blocks in at most \(n-2\), and an \(F\) and a \(C\) in at most three. Declare the bases to be the \(n\)-sets in no block. Each \((n-1)\)-set lies in at most one block and extends to a basis. If basis exchange failed for bases \(P,Q\) and \(e\in P\setminus Q\), a single block would contain \(P-e\) and all of \(Q\setminus P\), hence \(Q\). This proves the paving matroid assertion.
+
+Every row and every \(A\ne X\) is a basis. A swap between two good columns spoils both by the \(F\) blocks, so one further move cannot suffice. Swapping \(X,A\) at \(i\) leaves \(A\) bad. A second swap involving this column either spoils another good column by an \(F\) block, reverses the first move, or spoils \(X\) by a \(C\) block. For distinct \(A,B\ne X\) and \(i\ne j\), swap \(X,A\) at \(i\), then \(A,B\) at \(j\), then \(A,B\) at \(i\). The successive bad columns are \(X,A,B\), then none, by the block test. Thus the distance is exactly three. No representability is asserted.\stopmark
+
+
+\newpage
+\kicker{A SEPARATION OF HYPOTHESES}
+\titleline{A rank-six example outside the split class}
+In the square case, Proposition 2.1 of the preprint [2] gives a bound of \(D+3\) moves for elementary split matroids. Its Theorems 1.1 and 1.2 address disjoint bases of split matroids and bases whose simplification on the used elements is paving or has paving dual. We check that Theorem 1 here applies to an input outside these hypotheses. This comparison does not establish priority.
+
+\subhead{Construction}
+Work over the field of 32 elements. Choose 30 distinct parameters \(t\), five per row. In each of the six rows use the five vectors
+\[
+               v(t,0)=(1,t,t^2,t^3,t^4,0)
+\]
+and repeat the first parameter of that row at height 1 in the last coordinate. Each row is a basis by subtracting its pair and using a Vandermonde determinant. Any rainbow five are independent by projecting away the last coordinate. All 36 elements are projectively distinct. The height-zero elements form a hyperplane, whose complement is a six-element circuit in the rank-30 dual. The dual therefore fails to be paving.
+
+\subhead{Why it is not split}
+Call the two entries using the same parameter a pair. Two pairs from different rows form a four-element circuit, since the differences coincide and any three are independent. This also rules out paving. The matroid is connected because any six distinct elements of height zero form a circuit, and the pair circuits connect each remaining element to those of height zero.
+
+By the hypergraph characterization in [3], a connected split matroid has an elementary split description. In rank six, in addition to a cardinality bound of six, this uses inequalities \(|I\cap H|\le s_H\) testing independence, with
+\[
+             |H\cap K|\le s_H+s_K-6\qquad(H\ne K).
+\]
+Every four-element circuit must violate such an inequality. Minimality forces the entire circuit into \(H\) and \(s_H=3\). Two constraints with this capacity must be disjoint. The pair circuits sharing the first row's pair must therefore all lie in one \(H\). But \(H\) would then contain one element from each of six pairs, including five independent elements of height zero, contradicting its capacity.\stopmark
+
+\medskip\hrule\medskip
+{\small
+[1] J. Geelen and P. J. Humphries, \emph{Rota's basis conjecture for paving matroids}, SIAM J. Discrete Math. \textbf{20} (2006), 1042--1045. DOI 10.1137/060655596.
+
+[2] Y.-C. Lin, \emph{Rainbow decompositions of disjoint bases in split matroids and repeated bases in paving matroids}, preprint dated 13 December 2026, Hexagon Math 2612.01857v1.
+
+[3] K. B\'erczi, T. Kir\'aly, T. Schwarcz, Y. Yamaguchi and Y. Yokoi, \emph{Hypergraph characterization of split matroids}, J. Combin. Theory Ser. A \textbf{194} (2023), 105697. DOI 10.1016/j.jcta.2022.105697.}
+\end{document}
