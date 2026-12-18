@@ -4,6 +4,30 @@
 
 Arrange $n$ labelled bases of a rank-$n$ matroid as rows. A set of entries is *rainbow* if it takes at most one entry from each row. Can we permute the entries within each row to make every column a basis? The results here give sufficient conditions and local exchange bounds. The unrestricted conjecture remains open in these notes.
 
+## Six rainbow bases from independent rainbow fours
+
+**[Read the manuscript and computation](rank-six/README.md)** · [Independent clause generator](rank-six/axioms.py) · [Proof checker](rank-six/audit.cpp)
+
+In a single rank-six matroid, suppose that choosing one entry from each of any four distinct rows always gives an independent set. Then the six rows can be rearranged into six rainbow bases. This covers girth at least five and also allows shorter circuits that repeat a row. Section 8 gives a concrete example outside the split, paving and dual-paving hypotheses.
+
+The mathematical reduction gives one deficient column and a donor with at least three entries outside its span. A certified three-column change finishes the partition or increases the maximum such count. The computer-assisted part has twelve cases. This approach has a close precedent in [Uyar's rank-five proof](https://doi.org/10.5281/zenodo.25128724). Our note treats a restricted rank-six problem. It gives no deficit guarantee for individual swaps inside a three-column change.
+
+To regenerate and check the refutations, use Python 3.10+ and a C++17 compiler.
+
+```sh
+python3 -B rank-six/check.py
+```
+
+The public distribution regenerates the proofs from source. The internal runs checked all twelve refutations and repeated the searches. The source-only driver still needs an end-to-end replay in a fresh environment. See [the reproduction section](rank-six/README.md#7-reproduction) for a short single-case check and the distinction between raw and trimmed proof counts.
+
+## One defect for rainbow bases
+
+**[Read the combinatorial proof](exchanges/one-defect.md)**
+
+For rank $n\ge5$, suppose all rainbow sets of size $n-3$ are independent. Put $D=\sum_X(n-r(X))$ over the columns. While $D>1$, at most nine swaps within rows suffice to lower $D$ without increasing it along the way. This gives $n-1$ bases and a final column of rank at least $n-1$. In rank six this only needs independence of triples. Removing the last defect under that weaker assumption remains open here.
+
+Section 7 compares [Lin's exchange bound for elementary split matroids](https://hexagonmath.org/pdf/2612.01857v1) and [the high-girth packing theorem of Friedman and McGuinness](https://arxiv.org/abs/1908.01216).
+
 ## Three exchanges for rainbow bases
 
 [Read the five-page draft](exchanges/three-exchanges.pdf) · [TeX source](exchanges/three-exchanges.tex)
@@ -17,7 +41,7 @@ The draft relates the argument to the paving theorem of [Geelen and Humphries](h
 ### Two companion arguments
 
 - [One distinguished row in any rank](exchanges/one-row.md). For $n\ge3$ it suffices to require independence of rainbow sets of size $n-1$ that contain an entry from one fixed row. The argument gives at most $10b$ swaps.
-- [Reducing the obstruction to shorter circuits](exchanges/short-circuits.md). Assume only that all rainbow sets of size $n-2$ are independent. Some arrangement of minimum total rank deficit has a circuit of size $n-1$ in each dependent column. Whether this minimum must be zero remains an open step here.
+- [Reducing the obstruction to shorter circuits](exchanges/short-circuits.md). Assume only that all rainbow sets of size $n-2$ are independent. Some arrangement of minimum total rank deficit has a circuit of size $n-1$ in each dependent column. The rank-six manuscript above now proves that this minimum is zero in rank six. Its Sections 2–3 also prove that it is at most one for every rank $n\ge4$ under the same independence assumption.
 
 ## Six-dimensional vector spaces
 
@@ -25,7 +49,7 @@ The draft relates the argument to the paving theorem of [Geelen and Humphries](h
 
 The earlier [Sequential Rota placements through a common three-space](sequential_rota.pdf) studies commitments made before later bases arrive. Its [source](sequential_rota.tex) and four checks remain in the repository root. The offline result above makes no promise about the order of arrival.
 
-## Reproduce the checks
+## Additional checks for the earlier notes
 
 Run these commands from the repository root with Python 3.10 or later, the standard library and assertions enabled.
 
@@ -43,8 +67,8 @@ python -B six/check_contractions.py
 | `distinguished.py` | Two examples over $\mathbf F_{1024}$ separating the independence assumptions |
 | `check_contractions.py` | All 1,539 coefficients of the three multilinear identities in characteristic two, with the small integer counts from the proof |
 
-The general matroid proofs are independent of these finite tests. The six-dimensional note also gives a hand verification of its identities.
+The four scripts in this table illustrate the earlier notes. The rank-six computer-assisted proof has its own verification procedure above.
 
-**Disclosure.** These unsigned drafts were developed with substantial assistance from OpenAI systems in mathematical discovery, proof development, writing and computation. Independent external review and novelty assessment are pending. No claim of priority is made.
+**Disclosure.** These unsigned drafts were developed with substantial assistance from OpenAI systems in mathematical discovery, proof development, writing and computation. Independent external review is pending. The literature comparisons are preliminary. No claim of priority is made.
 
-[Corrections and references are welcome](https://github.com/kgopoo2-pixel/sequential-rota-placements/issues), especially concerning the third-column argument on page 3 and the exceptional-label transfer in the distinguished-row proof.
+[Corrections and references are welcome](https://github.com/kgopoo2-pixel/sequential-rota-placements/issues), especially concerning the translation from a failed three-column repair to clauses and the nine-move argument in the one-defect note.
