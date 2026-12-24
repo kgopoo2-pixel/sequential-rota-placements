@@ -1,8 +1,28 @@
 # Rota placements and rainbow bases
 
-**Research drafts for feedback · 18 December 2026**
+**Research drafts for independent review · 25 December 2026**
 
-Arrange $n$ labelled bases of a rank-$n$ matroid as rows. A set of entries is *rainbow* if it takes at most one entry from each row. Can we permute the entries within each row to make every column a basis? The results here give sufficient conditions and local exchange bounds. The unrestricted conjecture remains open in these notes.
+[Research overview](research/README.md) · [한국어 요약](research/ko.md) · [Reproduce the new checks](research/README.md#reproduce-the-finite-checks)
+
+Arrange $n$ labelled bases of a rank-$n$ matroid as rows. A set is *rainbow* if it takes at most one entry from each row. Can we reorder each row to make every column a basis? When the rows arrive one at a time, how early can we commit to their order?
+
+The unrestricted conjecture remains open in this project. The drafts were developed with substantial AI assistance. External review and the assessment of novelty are pending.
+
+## New drafts
+
+| Read | Scope | Main idea |
+|---|---|---|
+| [Online placement in dimension $p+1$](research/p-plus-one.md) | Every odd prime $p$ and every field of characteristic $p$ | Fix the first two Latin rows and retain a matching constraint on the second basis. Each row can be placed on arrival. |
+| [Six bases in characteristic three](research/characteristic-three.md) | Four bases placed together, then two more one at a time | A [finite certificate](research/data/certificate.json) separates formal polynomials using 124 evaluations. |
+| [Rainbow bases under a hyperplane bound](research/hyperplanes.md) | Loopless matroids of rank $n\ge7$ with at most $\lfloor5n/3\rfloor$ occurrences per hyperplane | Move the deficient column along a row matching. The rows need not be independent. |
+
+For a quick check of the supplied tables and examples, run `python3 -B research/check.py`. To regenerate the tables from source, use Python 3.10+ and a C++17 compiler.
+
+```sh
+python3 -B research/check.py --rebuild
+```
+
+The [rank-six comparison](research/rank-six-conditions.md) gives eight examples separating the triple, rank-four flat and hyperplane conditions. It distinguishes the later internal results from the proofs and computations available here.
 
 ## Six rainbow bases from independent rainbow fours
 
@@ -24,7 +44,7 @@ The public distribution regenerates the proofs from source. The internal runs ch
 
 **[Read the combinatorial proof](exchanges/one-defect.md)**
 
-For rank $n\ge5$, suppose all rainbow sets of size $n-3$ are independent. Put $D=\sum_X(n-r(X))$ over the columns. While $D>1$, at most nine swaps within rows suffice to lower $D$ without increasing it along the way. This gives $n-1$ bases and a final column of rank at least $n-1$. In rank six this only needs independence of triples. Removing the last defect under that weaker assumption remains open here.
+For rank $n\ge5$, suppose all rainbow sets of size $n-3$ are independent. Put $D=\sum_X(n-r(X))$ over the columns. While $D>1$, at most nine swaps within rows suffice to lower $D$ without increasing it along the way. This gives $n-1$ bases and a final column of rank at least $n-1$. In rank six this only needs independence of triples. The later [rank-six project report](research/rank-six-conditions.md) describes a stronger partition claim. Its full proof chain is outside this release.
 
 Section 7 compares [Lin's exchange bound for elementary split matroids](https://hexagonmath.org/pdf/2612.01857v1) and [the high-girth packing theorem of Friedman and McGuinness](https://arxiv.org/abs/1908.01216).
 
@@ -69,6 +89,6 @@ python -B six/check_contractions.py
 
 The four scripts in this table illustrate the earlier notes. The rank-six computer-assisted proof has its own verification procedure above.
 
-**Disclosure.** These unsigned drafts were developed with substantial assistance from OpenAI systems in mathematical discovery, proof development, writing and computation. Independent external review is pending. The literature comparisons are preliminary. No claim of priority is made.
+**Disclosure.** OpenAI systems contributed to mathematical discovery, proof development, writing and computation. The literature comparisons are preliminary. No claim of priority is made.
 
-[Corrections and references are welcome](https://github.com/kgopoo2-pixel/sequential-rota-placements/issues), especially concerning the translation from a failed three-column repair to clauses and the nine-move argument in the one-defect note.
+[Corrections and references are welcome](https://github.com/kgopoo2-pixel/sequential-rota-placements/issues), especially concerning sign conventions, the characteristic-three certificate, the hyperplane argument and the translation of failed repairs into clauses.
