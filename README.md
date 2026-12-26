@@ -1,14 +1,31 @@
 # Rota placements and rainbow bases
 
-**Research drafts for independent review · 25 December 2026**
+**Research drafts for independent review · 26 December 2026**
 
-[Research overview](research/README.md) · [한국어 요약](research/ko.md) · [Reproduce the new checks](research/README.md#reproduce-the-finite-checks)
+[Research overview](research/README.md) · [한국어 요약](research/ko.md) · [Density checks](density/README.md#reproduction) · [Earlier checks](research/README.md#reproduce-the-finite-checks)
 
 Arrange $n$ labelled bases of a rank-$n$ matroid as rows. A set is *rainbow* if it takes at most one entry from each row. Can we reorder each row to make every column a basis? When the rows arrive one at a time, how early can we commit to their order?
 
 The unrestricted conjecture remains open in this project. The drafts were developed with substantial AI assistance. External review and the assessment of novelty are pending.
 
-## New drafts
+## Density conditions for a complete partition
+
+[Read the two notes and examples](density/README.md) · [Nine-page manuscript](density/matching/matching.pdf) · [TeX source](density/matching/matching.tex)
+
+Choose one entry uniformly and independently from each row. Let $p$ be the chance of dependence and $a_*$ the largest such chance after fixing any one entry. The expected number of dependent columns in a random arrangement is $\mu=np$.
+
+| Note | Sufficient condition for $n$ disjoint rainbow bases | Review status |
+|---|---|---|
+| [A square-root bound](density/square-root.md) | $\mu\le\sqrt n/100$ in every rank | Internally reviewed |
+| [Perfect matchings with a growing number of parts](density/matching/matching.pdf) | For sufficiently large $n$, either $a_*\le1/3$ or $p\le1/1000$ suffices | Proof candidate awaiting independent review |
+
+The second note also proposes a matching bound uniform in the number of parts. The two notes include eight finite checks. Run them with Python 3.10 or later.
+
+```sh
+python3 -B density/check.py
+```
+
+## Placement and hyperplane drafts
 
 | Read | Scope | Main idea |
 |---|---|---|
@@ -91,4 +108,4 @@ The four scripts in this table illustrate the earlier notes. The rank-six comput
 
 **Disclosure.** OpenAI systems contributed to mathematical discovery, proof development, writing and computation. The literature comparisons are preliminary. No claim of priority is made.
 
-[Corrections and references are welcome](https://github.com/kgopoo2-pixel/sequential-rota-placements/issues), especially concerning sign conventions, the characteristic-three certificate, the hyperplane argument and the translation of failed repairs into clauses.
+[Corrections and references are welcome](https://github.com/kgopoo2-pixel/sequential-rota-placements/issues), especially concerning the merger estimate, adaptive repairs, sign conventions, the characteristic-three certificate, the hyperplane argument and the translation of failed repairs into clauses.

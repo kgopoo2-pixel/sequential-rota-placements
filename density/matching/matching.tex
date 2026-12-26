@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Perfect matchings with a growing number of parts and a density condition for Rota's basis conjecture},pdfsubject={GC19 research draft for independent review}}
+\definecolor{ink}{HTML}{18304A}
+\definecolor{accent}{HTML}{006962}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\sffamily Rota placements \quad / \quad GC19}
+\fancyhead[R]{\color{accent}\small\sffamily RESEARCH DRAFT \quad 26 DEC 2026}
+\fancyfoot[L]{\small\color{ink}\sffamily Perfect matchings and matroid bases}
+\fancyfoot[R]{\small\color{ink}\sffamily \thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{.2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt minus .5pt}
+\newcommand{\hd}[1]{\vspace{2pt}{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\para}[1]{{\bfseries\color{accent}#1.}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\bad}{a_*}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\baselinestretch}{1.075}
+\raggedbottom
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{21}{25}\selectfont
+Perfect matchings with a growing number\\of parts and a density condition for\\Rota's basis conjecture\par}
+\vspace{4pt}
+{\color{accent}\sffamily Proof candidate for independent review \quad $\cdot$ \quad \href{https://github.com/kgopoo2-pixel/sequential-rota-placements/tree/main/density}{Source and checks}}
+\vspace{5pt}
+
+Let $V_1,\ldots,V_k$ be disjoint sets of size $m$. A word chooses one label from each part. Call an arbitrary family of words bad, write $f$ for its indicator and use uniform product measure. Define
+\[
+ p=\E f,\qquad a_i(x)=\E[f\mid X_i=x],\qquad
+ \bad=\max_{i,x}a_i(x),\qquad b_k=(1-1/k)^{k-1}.
+\]
+A perfect matching consists of $m$ good words using each label once. All logarithms are natural. The order of quantifiers in our first claim is important.
+
+\para{Theorem A}For every sufficiently large $m$, simultaneously for every finite $k\ge2$, a perfect matching exists if
+\[
+ \boxed{\displaystyle \bad\ \le\ b_k-1000(\log m)^{-1/5}.}                  \tag{1}
+\]
+Thus any fixed upper bound strictly below $1/\ee$ suffices for large $m$, including $1/5$ and $1/3$. This gives a uniform asymptotic version of Problem 2 in \cite{AGS}. The error term gives a very large sufficient width. The exact endpoint is left open.
+
+\para{Theorem B}For every sufficiently large $n$, let $n$ bases of one rank-$n$ matroid be the rows of a square. Count occurrences by (row, local ID), including parallel copies. Let $t$ count dependent words. If
+\[
+ \boxed{\displaystyle p=\frac{t}{n^n}\le\frac{1}{1000}
+ \quad\text{or equivalently}\quad \mu=\frac{t}{n^{n-1}}\le\frac{n}{1000},}
+ \tag{2}
+\]
+there is a permutation in each row making all columns bases. No condition on $\bad$ is imposed in (2). For comparison, $\mu$ is the expected number of bad columns after independent uniform row permutations.
+
+\para{Method}We merge pairs of parts, paying for changes to all surviving conditional probabilities with one sum of squares. Centering at the current mean isolates exactly the interactions involving three parts. We finish with a fractional matching and absorption, using a probability theorem of Nie and Wei \cite{NW}. For Theorem B we first force exceptional labels into bases by changing at most two further entries of a sampled basis.
+
+\para{Scope}The conditions in (1) and (2) cover different inputs. Neither settles unrestricted Rota, nor do they give paths with bounded rank deficiency. External review and priority determination are pending.
+
+{\small\textit{Disclosure.} OpenAI systems assisted with mathematical discovery, writing, computation and internal checks.}
+
+\newpage
+\hd{1 \quad Merging two parts}
+
+For a bijection $\sigma:V_i\to V_j$, replace $i,j$ by the single part of pairs $(x,\sigma x)$. The new bad function is the restriction under this substitution. A matching lifts through each such step by expanding the pairs. No matroid property is assumed in this reduction.
+
+\para{Orthogonal components}For the \emph{current} function $f$, let $P_i$ average coordinate $i$ and let
+\[
+ f_S=\prod_{i\in S}(I-P_i)\prod_{i\notin S}P_i f,\qquad
+ W_S=\E f_S^2 .
+\]
+These commuting projections give $f=\sum_S f_S$ by expansion. Distinct terms are orthogonal by averaging a coordinate in their symmetric difference. Each term has zero mean separately in every coordinate of $S$. Thus $f_\varnothing=p$, $f_i(x)=a_i(x)-p$ and $\sum_{S\ne\varnothing} W_S=p(1-p)\le1/4$. Subscripts list distinct elements of $S$.
+
+\para{Choice of pair}A stage starts with $r\ge10^5$ parts. Make $\lfloor r/4\rfloor$ mergers, always choosing two untouched original parts of this stage. At each step at least $r/2$ are available. We can choose $i,j$ with
+\[
+ W_{ij}+\sum_{\ell\ne i,j} W_{ij\ell}+ W_i W_j\ \le\ 16/r^2.        \tag{3}
+\]
+Indeed the sum over all pairs is at most $3/4+1/32<1$ by orthogonality, and at least $r^2/16$ pairs are available. Recompute the components after every merger.
+
+\para{A trial bijection}Temporarily take $\sigma$ uniform. For a doubly centered matrix $h$ put $D_\sigma h=m^{-1}\sum_x h(x,\sigma x)$. Then
+\[
+ \E_\sigma D_\sigma h=0,\qquad
+ \E_\sigma (D_\sigma h)^2=\frac{\E_{x,y} h(x,y)^2}{m-1}.
+\]
+To check the square, the diagonal terms before dividing by $m^2$ give $m\E h^2$. For each cell, the sum over cells in a different row and column equals that cell's value by double centering. Hence the off-diagonal terms give $m\E h^2/(m-1)$.
+
+Track the changes $\Delta_0$ in $p$ and $\Delta_{\ell,z}$ in $a_\ell(z)-p$ for every surviving label, before any repair. Averaging over a permutation kills each centered term involving only one merged coordinate after the others have been fixed. It follows that
+\[
+ \Delta_0=D_\sigma f_{ij},\qquad
+ \Delta_{\ell,z}=D_\sigma f_{ij\ell}(\cdot,\cdot,z).
+\]
+Indeed, for the second identity the $ij$ term cancels with the change of mean. With ordinary, unnormalized squared Euclidean norm on the vector of changes,
+\[
+ \E_\sigma\Delta=0,\qquad
+ \E_\sigma\norm{\Delta}^2
+ =\frac{W_{ij}+m\sum_{\ell\ne i,j}W_{ij\ell}}{m-1}\le32/r^2.       \tag{4}
+\]
+Only the current parts enter these formulas, including all parts created earlier.
+
+\newpage
+\hd{2 \quad Controlling an entire stage}
+
+Put $u=r^{-1/5}\le1/10$. For the two selected parts alone, let $C$ be the largest current $a_i(x)$ or $a_j(y)$. A cell is forbidden when
+\[
+ c(x,y)=\E[f\mid X_i=x,X_j=y]=p+f_i(x)+f_j(y)+f_{ij}(x,y)>C+4u .
+\]
+This restriction concerns the conditional probability of a new label. The indicator $f$ still determines which full words are bad. Only previously unmerged parts in this stage determine $C$.
+
+\para{Few forbidden cells}If a cell is forbidden and $|f_{ij}(x,y)|\le2u$, then $f_i(x)>2u$ and $f_j(y)>2u$ by the definition of $C$. By independence and (3) the forbidden fraction $q$ satisfies
+\[
+ q\le\frac{W_{ij}}{4u^2}+\frac{W_i W_j}{16u^4}
+ \le\frac{16}{16r^2u^4}=u^6.
+\]
+In each row and column the mean is at most $C$. If $C+4u\le1$, the allowed fraction is at least $4u/(C+4u)\ge4u$. Otherwise all cells are allowed.
+
+\para{Repair}Suppose the trial uses a forbidden pair $(x,\sigma x)$. There are at least $4um$ choices each of $s,t$ with $(x,\sigma s)$ and $(t,\sigma x)$ allowed, both indices different from $x$. If $s=t$, interchange the images. Otherwise one can choose $(s,t)$ so $(s,\sigma t)$ is also allowed, since $qm^2<(4um)^2$ and this map on pairs is injective. Rotate the three images. Each move decreases the number of forbidden pairs. If the initial count is $B$, at most $3B$ positions differ after all repairs. For every surviving label the difference between the actual and trial conditional probabilities is at most $3B/m$ by averaging over the first merged coordinate.
+
+\para{One potential}Start a vector $v$ at zero and add (4)'s raw increments step by step. Give each new label a fresh zero coordinate at birth. The vector records trial changes only. The separate scalar below pays for all repairs. Freeze discarded labels. Also accumulate $R=\sum 3B/m$. For the next trial, the expected increase in $\|v\|^2+uR$ is at most
+\[
+ 32/r^2+3uq\le32u^{10}+3u^7
+\]
+by (4), zero means and $\E B=mq$. Choose a trial attaining at most this increase, repair it and continue from the repaired function. At every prefix the potential is at most
+\[
+ (r/4)(32u^{10}+3u^7)
+ = (8u^3+3/4)u^2<u^2.
+\]
+Consequently $R\le u$. From its birth or the stage start, each surviving label's probability changes by at most $4u$. Its raw changes sum to a difference of two mean coordinates (cost $2u$) plus its own accumulated coordinate (cost $u$). Repairs cost at most $u$ in total.
+
+If the initial cap is $A$, the selected old parts have $C\le A+4u$. New labels are born with cap $A+8u$ and are never selected again during the stage. The final cap is at most $A+12u$.
+
+\newpage
+\hd{3 \quad A terminal problem with few parts}
+
+Write $L=\log m$, $\eta=L^{-1/5}$ and $K=\lfloor L/100\rfloor$. Assume $m$ sufficiently large throughout. Apply stages while $r>K$. A stage leaves at most $4r/5$ parts, so total increase is bounded by
+\[
+ 12\sum_{\text{stage starts }r}r^{-1/5}
+ \le\frac{12K^{-1/5}}{1-(4/5)^{1/5}}
+ <300K^{-1/5}<900\eta .
+\]
+Here $K\ge L/200$. Take $m$ large enough that $K\ge10^5$. The numbers $b_k$ decrease to $\ee^{-1}$, since $(1+1/s)^s$ increases to $\ee$ for $s=k-1$. Thus (1) yields an instance on $h\le K$ parts with
+$\bad\le b_h-3\eta$. If $h=2$, minimum degree at least $m/2$ gives Hall's condition by considering sets of size at most $m/2$ and larger sets separately. Hence take $3\le h\le K$, so $b_h\le4/9$.
+
+\para{Fractional matching}At any common width $w$, the strict inequality $\bad<b_h$ implies a distribution on good words uniform in every coordinate. Indeed, a fractional matching of size $w$ saturates every vertex and can be divided by $w$. If none exists, linear programming duality gives nonnegative vertex weights totaling less than $w$ with sum at least one on every good word. Subtract each part's minimum from its weights and divide by one minus the sum of the minima. The denominator is positive by the total weight bound. The cover property and the strict total bound persist.
+
+Let $t_j$ be the resulting part means. Then $\sum t_j<1$. Choose $i$ with $t_i=a$ maximal, necessarily positive since an edge exists. Fix a zero-weight vertex there. Sample independent weights $Y_j$ from the other parts. By \cite[Theorem 1.3]{NW} at unit slack, applied to the independent nonnegative mean-one variables $Y_j/a+1-t_j/a$,
+\[
+ \PP\bigg(\sum_{j\ne i}Y_j<\sum_{j\ne i}t_j+a\bigg)
+ \ \ge\ ((h-1)/h)^{h-1}= b_h.
+\]
+On this event the word violates the cover inequality and hence is bad. This contradicts the cap. The probability bound is used only here. In particular no fixed-part threshold theorem is applied to a growing number of parts.
+
+\para{An absorbing configuration}We use the absorption method as in \cite{LM}, with explicit costs for growing $h$. A configuration uses a word $y$ and disjoint tuples $S_i$, one from every part except $i$ in $S_i$, all labels distinct. It is valid if $y$ and all $(y_i,S_i)$ are good. It covers its own labels by the $h$ words $(y_i,S_i)$. It can also cover any disjoint word $x$ for which every $(x_i,S_i)$ is good, by using $y$ and those $h$ words. Call the latter test together with validity compatibility with $x$. We may test compatibility even if $x$ intersects the configuration, but only absorb disjoint words.
+
+\newpage
+\hd{4 \quad Completing the matching}
+
+\para{Reserve}Sequentially sample $N=\lfloor m/L^4\rfloor$ disjoint configurations. Each time draw $y$, then the $S_i$ in order, independently across the required parts from their unused labels. Even invalid trials stay excluded from further sampling. For each product draw, the total variation distance from the unrestricted uniform product on the required parts is at most $h^2 N/m\le L^{-2}$ by coupling. This is true after any history.
+
+Fix any word $x$. The chance $y$ is good is at least $1-4/9-L^{-2}>1/2$. Given $y$, each new $S_i$ makes both required words good with conditional probability at least $1-8/9-L^{-2}>1/12$, using the original links. Thus each trial has conditional success probability at least $q_0=12^{-h}/2$. Subtract the conditional means from the success indicators and use Azuma's inequality. The probability of fewer than $Nq_0/2$ compatible trials is at most $\exp(-Nq_0^2/8)$. Since $h\le L/100$, we have $m^h\exp(-Nq_0^2/8)=o(1)$ and $Nq_0/2>m^{4/5}$. Fix a collection working for every $x$.
+
+Reserve all valid configurations and return all other labels to the board. We removed the same number from every part. By the same variation bound the remaining cap is at most $b_h-2\eta$.
+
+\para{Deleting edges with uniform marginals}While the width $w$ exceeds $w_*=\lfloor m^{4/5}\rfloor$, choose and delete a good word from a distribution as in Section 3. Stop early if the cap reaches $b_h$. Track each current vertex's conditional bad probability. Update even a deleted vertex once by restricting its other $d=h-1$ parts, then freeze it. Also freeze on stopping.
+
+Given a deletion, an independent product word on the other parts avoids the deleted labels with probability $\theta=(1-1/w)^d$. Thus an update has absolute size at most $1-\theta\le d/w$. Its conditional mean has absolute value at most $\binom d2/(w^2\theta)$. Indeed, in the bad-and-avoiding numerator, the expectation of the sum of the single hit terms is $a_i(x)d/w$ by uniform marginals. The remainder is between zero and $\binom d2/w^2$ by the union bounds of orders one and two, averaging over the independent test word for each fixed deletion. The same bounds hold for the expansion of $a_i(x)\theta$ with the same first two terms. Divide their difference by $\theta$.
+
+The estimates include the last update before a stop. Since $\theta\ge1-d/w\ge1/2$, the total drift is $O(h^2/w_*)=o(\eta)$ and the sum of squared bounds for the centered increments is $O(h^2/w_*)$. Azuma and a union bound over at most $hm^2$ vertex-time pairs give failure probability at most $2hm^2\exp(-\Omega(\eta^2w_*/h^2))=o(1)$ for a deviation of $\eta$. The time union includes the update reaching the target width. Thus some run reaches $w_*$. Form arbitrary words from these leftovers. Give each a distinct compatible reserve configuration greedily, and cover all unused configurations internally. Expand all mergers to prove Theorem A. \hfill$\square$
+
+\newpage
+\hd{5 \quad Forcing an exceptional matroid label}
+
+We now prove Theorem B. Restrict the ground set to the $n^2$ labelled occurrences, with rank given by the rank of their images. This is a matroid by the rank axioms. After retaining $s$ disjoint transversal bases, the residual lists $R_i$ are independent of common size $m=n-s$. Rank and number of rows stay equal to $n$. Use $p,a_i,\bad$ for the current product and set $\lambda=mp$. Initially $\lambda=\mu\le n/1000$. We seek a sequence reducing $\lambda$ by more than $1/10$ at every step until $\bad\le1/3$.
+
+Let $T=\lfloor .02 n\rfloor$. When $s<T$ and prior steps succeeded,
+\[
+ m\ge .98n,\qquad p\le .001/.98<.0011,\qquad
+ \beta=1-1/m,\qquad \beta^{1-n}<3.                               \tag{5}
+\]
+For the last estimate use $-\log\beta\le1/(m-1)$ for sufficiently large $n$. Call the lists robust if every hyperplane contains fewer than $n/2$ entire lists. We will charge the possible loss of robustness over the whole sequence.
+
+\para{Repair lemma}Assume robustness. Choose $e\in R_i$ with $a_i(e)>1/3$. If a uniform residual word $Y$ happens to be a basis, it can be changed into a basis $Z$ through $e$ by changing at most two rows in addition to $i$.
+
+Write $H=\cl(Y-\{Y_i\})$. If $e\notin H$, just replace $Y_i$. Otherwise $e$ is a nonloop in $H$. Choose $Y_j$ from the unique circuit of $(Y-\{Y_i\})\cup\{e\}$ other than $e$. Then
+\[
+ I=(Y-\{Y_i,Y_j\})\cup\{e\}
+\]
+is a basis of $H$. If $R_j$ contains a label outside $H$, use it. Otherwise $R_j\subset H$ and we need a helper row $\ell\ne i,j$ satisfying
+\[
+ R_\ell\not\subseteq H,\qquad
+ R_j\not\subseteq\cl(I-\{Y_\ell\}).                               \tag{6}
+\]
+For each element of $R_j$ use its fundamental support in $I$, namely itself as a singleton if in $I$, or its fundamental circuit minus itself otherwise. Such a label is spanned by $I-\{v\}$ precisely when its support omits $v$, by uniqueness of the circuit. The union of the supports spans $R_j$ and has size at least $m$. Thus at most $n-1-m=s-1$ elements of $I$ can fail the second test. This case requires $s\ge1$. More than $n/2$ rows pass the first test, so (6) is possible. Replace $Y_\ell$ in $I$ with the indicated label of $R_j$ to recover a basis of $H$, then use an outside label of $R_\ell$. The new entry in row $j$ belongs to $H$ and increases the rank to $n-1$. The new entry in row $\ell$ raises it to $n$. This proves the lemma.
+
+Fix deterministic tie breaking using only the residual lists and the exposed sample. The set of altered rows may depend on the full sample. The next estimate accounts for this dependence.
+
+\newpage
+\hd{6 \quad A successful step has positive probability}
+
+Let $X$ be a fresh uniform residual word independent of $Y$. Use
+\[
+ A=\{f(X)=1,\ X_i\ne e\},\qquad z=\lambda-a_i(e)=m\PP(A).
+\]
+For any fixed column $Z$ the new mean after its removal is
+\[
+ \lambda'(Z)=m\beta^{1-n}\PP_X(f(X)=1,\ X_j\ne Z_j\ \forall j),
+\]
+since the avoidance event has probability $\beta^n$ and the new width is $m-1$. Define a trial value using $e$ and the unmodified other rows,
+\[
+ L(Y)=m\beta^{1-n}\E_X\!\left[\one_A\prod_{j\ne i}\one_{\{X_j\ne Y_j\}}\right].
+\]
+This definition applies even when the trial column is dependent.
+
+\para{Fluctuation of the trial value}Average $\one_A$ over $X_i$ first, obtaining a function $g$ of the other rows. The operator on a single row that averages outside a specified letter fixes constants and acts by $-1/(m-1)$ on centered functions. Its tensor product applied to $g$ equals $L/m$. By the decomposition of Section 1 its norm on mean-zero functions is at most $1/(m-1)$. Since $\E g^2\le\PP(A)\le p$,
+\[
+ \E_Y L=z,\qquad \V_Y L\le (m/(m-1))^2 p .                       \tag{7}
+\]
+
+\para{Cost of repair}When $Y$ is a basis let $D(Y)$ record the at most two altered rows other than $i$. Set $D=\varnothing$ on dependent samples. For $j\ne i$ let $q_j(x)=\PP(j\in D\mid Y_j=x)$ and set $W(X)=\sum_{j\ne i}q_j(X_j)$. Independence of test coordinates gives $\V W\le\E W=\E |D|\le2$. Put
+\[
+ C(Y)=m\beta^{1-n}\E_X\left[\one_A\sum_{j\in D(Y)}\one_{\{X_j=Y_j\}}\right].
+\]
+On basis samples, avoiding $Z$ requires avoiding the trial or hitting a changed coordinate there, so $\lambda'(Z)\le L+C$. Conditional on $X$, a charged hit in row $j$ has probability $q_j(X_j)/m$. Consequently
+\[
+ \E C=\beta^{1-n}\E[\one_A W]\le 3(2p+\sqrt{2p})                 \tag{8}
+\]
+by Cauchy--Schwarz for the covariance. Indeed $\E[\one_A]\le p$ and $\V(\one_A)\le p$. No independence between $D$ and $Y$ is used.
+
+By (5), (7) and (8) we have $\E(|L-z|+C)<.034+3(.0022+.047)<.182$ for large $n$. With probability at least $1-.0011-.182/.23>1/5$, $Y$ is a basis and $|L-z|+C<.23$. Then $\lambda'(Z)<\lambda-1/10$, since $a_i(e)>1/3$. The estimate is conditional on any fixed robust history with all previous steps successful.
+
+\newpage
+\hd{7 \quad One sequence works throughout}
+
+\para{Deferred random choices}Initially draw independent uniform permutations of each original row, keeping future positions hidden. A row becomes touched forever at its first alteration in a repair, including the prescribed row if changed. At step $s+1$, take the next unused permutation letter in each untouched row, and a fresh independent uniform residual letter in every touched row. The untouched rows have lost exactly their first $s$ permutation letters. Given the exposed history, their tails are independent uniform permutations of the actual residual lists. This follows inductively since all decisions use only exposed information. Thus $Y$ has the product law used in Sections 5--6. After $s$ successful steps there are at most $3s$ touched rows.
+
+Stop successfully if $\bad\le1/3$. For the probability calculation also stop provisionally if robustness fails. Fail the attempt if a required step does not meet the success test of Section 6. By multiplying the conditional lower bounds, the probability of reaching a stop or completing $T$ steps without failure is at least $5^{-T}$. Completing all $T$ successful steps is impossible for large $n$ since $\lambda\ge0$ and $T/10>n/1000$.
+
+\para{Probability of a provisional stop}For each hyperplane $H$ put $d=\min_i|B_i\setminus H|$ with $B_i$ the original row. Then $1\le d\le n$. There are at most
+\[
+ n\binom nd(n^2)^{d-1}
+\]
+such hyperplanes for fixed $d$. Select a minimizing row and its $n-d$ inside labels. Extend this independent set to an $(n-1)$-element basis of $H$ from the labelled ground set. Its closure determines $H$.
+
+If robustness fails, some $H$ contains at least $n/2$ residual lists. At least $n/3$ of these rows are untouched, so all their original outside labels occur within their first $T$ positions. For each fixed candidate set of rows the unconditional probability of this prefix event is at most $(T/n)^{dn/3}$ by sampling without replacement and independence across rows. Union bounding over all row sets removes any dependence of their selection on history. The probability of any such event is at most
+\[
+ \sum_{d=1}^n n\binom nd(n^2)^{d-1} 2^n(.02)^{dn/3}
+ \le 2^n\sum_{d\ge1}\big(n^3(.02)^{n/3}\big)^d=o(5^{-T}).
+\]
+Indeed $2(.02)^{1/3}<.55<5^{-.02}$. No conditioning on robust future permutations is needed.
+
+The bound concerns the original independent permutations, including their hidden tails. It holds without assuming that the adaptive procedure ever chose a particular set of touched rows. Subtract this bound once. Some trajectory reaches $\bad\le1/3$ on the residual board with $m\ge.98n$. Theorem A applies with $k=n$ and width $m$ since $1/3<1/\ee$. Prepend the retained bases. All labels occur exactly once, and each good word is independent of size $n$ in the original matroid. This proves Theorem B. \hfill$\square$
+
+\newpage
+\hd{8 \quad Sharpness, examples and prior results}
+
+\para{Uniform asymptotics}Let $D(k,m)$ be the smallest integer minimum vertex degree forcing a perfect matching in a balanced $k$-partite $k$-graph with $m$ labels per part. Theorem A gives
+\[
+ D(k,m)/m^{k-1}\le 1-b_k+1000(\log m)^{-1/5}+1/m.
+\]
+For the reverse estimate, spread $m-1$ marked labels as evenly as possible among the parts, with fractions $x_i$ marked. Allow precisely the words containing a mark, as in the obstruction of \cite{AGS}. No perfect matching exists. For unmarked labels in part $i$ the bad probability is $\prod_{j\ne i}(1-x_j)$. For marked labels it is zero.
+
+We have $|x_j-1/k|\le2/m$, $\sum_j|x_j-1/k|\le2$ and $\sum_j(x_j-1/k)=-1/m$. Taylor expansion of $\log(1-x)$ about $1/k$ gives
+\[
+ \sum_{j\ne i}\log(1-x_j)=(k-1)\log(1-1/k)+O(1/m).
+\]
+The linear sum omitting $i$ is $O(1/m)$, the sum of squared errors is at most $4/m$, and the second derivative is uniformly bounded on $[0,3/4]$. Hence
+\[
+ \sup_{k\ge2}\left|D(k,m)/m^{k-1}-(1-b_k)\right|
+   =O((\log m)^{-1/5}).
+\]
+This obstruction is for arbitrary word families. It gives no counterexample to Rota.
+
+\para{Distinct regimes in the square}Let independent sets have size at most $n$ and use at most $n-1$ labels of a fixed set $F$. This is a truncated partition matroid. Put $n-2$ labels of each row inside $F$. Then $p=(1-2/n)^n$ and $\bad=(1-2/n)^{n-1}$ both tend to $\ee^{-2}$. The $1/5$ case applies while (2) fails for large $n$. Instead put $\lfloor n/1000\rfloor$ labels of the first row and $n-1$ labels of every other row in $F$. Now (2) holds, yet $\bad=(1-1/n)^{n-1}>1/\ee$ and $\mu$ grows linearly. Both examples have basis rows.
+
+\para{Comparison}The exact large-width theorem of \cite{HLWY} fixes the number of parts. Here the width threshold is uniform in that number, with an asymptotic error. The unconditional packing and covering of \cite{MS} concern a different guarantee from the exact matching under (2).
+
+\vspace{4pt}
+{\small\setlength{\parskip}{1pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{AGS} R. Aharoni, A. Georgakopoulos and P. Spr\"ussel.
+Perfect matchings in $r$-partite $r$-graphs. Problem 2. \arx{0911.4008}.
+\bibitem{HLWY} J. Han, H. Lu, B. Wang and F. Yuan.
+Perfect Matching in $k$-Partite $k$-Uniform Hypergraphs. \arx{2609.37290}.
+\bibitem{LM} A. Lo and K. Markstr\"om. Perfect matchings in 3-partite 3-uniform hypergraphs.
+Section 4. \arx{1103.5654}.
+\bibitem{MS} R. Montgomery and L. Sauermann. Asymptotically-tight packing and covering with transversal bases in Rota's basis conjecture. \arx{2508.05601}.
+\bibitem{NW} Z. Nie and J. Wei. On Feige's conjecture. Theorem 1.3. \arx{2607.24528}.
+\end{thebibliography}}
+\end{document}
+

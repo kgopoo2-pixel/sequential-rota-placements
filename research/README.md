@@ -1,10 +1,16 @@
-# Research overview · 25 December 2026
+# Research overview · 26 December 2026
 
 [Repository home](../README.md) · [한국어 요약](ko.md) · [Reproduction instructions](#reproduce-the-finite-checks)
 
 The problem is to permute $n$ labelled basis rows of a rank-$n$ matroid so that all $n$ columns are bases. Repeated elements in different rows have distinct occurrence labels. In the vector setting one may also ask when the first rows can be placed before seeing the later bases.
 
-## Three drafts for review
+## 26 December · How often may a transversal be dependent?
+
+[Density results, examples and checks](../density/README.md) · [Proof in every rank](../density/square-root.md) · [Asymptotic manuscript](../density/matching/matching.pdf)
+
+Let $p$ be the fraction of dependent transversals and $a_*$ the maximum conditional fraction after fixing any one labelled entry. The internally reviewed GC18 argument gives a partition when $np\le\sqrt n/100$. The GC19 draft proposes that for all sufficiently large $n$ either $a_*\le1/3$ or $p\le1/1000$ is sufficient. Its independent review is pending. The [eight finite checks](../density/README.md#reproduction) run separately from the earlier programs below.
+
+## 25 December · Three drafts for review
 
 | Input | Claim | Available evidence |
 |---|---|---|
@@ -22,7 +28,7 @@ With the product of row and column signs, the order-six Latin square sum is $199
 
 ### How the questions developed
 
-This snapshot groups 153 distinct internal research tasks. Many tasks are intermediate steps in a single argument. The counts below describe the provenance of the notes. They do not measure how much of the conjecture has been proved.
+The 25 December snapshot below groups 153 distinct internal research tasks through GC10. The later density notes are tracked separately. Many tasks are intermediate steps in a single argument. The counts below describe the provenance of the notes. They do not measure how much of the conjecture has been proved.
 
 | Series | Tasks | Main question or output |
 |---|---:|---|
@@ -37,7 +43,7 @@ This snapshot groups 153 distinct internal research tasks. Many tasks are interm
 
 **Evidence boundary.** Only the linked manuscripts, examples and code are supplied here. In particular, the proof chains for the low-rank repair distances, the four-exception claim and the rank-six hyperplane bound are not included. For rank five, [Ali Uyar's public work](https://www.aliuyar.dev/math/rota-basis-conjecture-rank-5/) addresses arbitrary matroids. The additional constraint in the repair question is to keep the total rank deficit at most one after each individual swap.
 
-The [rank-six comparison](rank-six-conditions.md) gives eight explicit inputs separating three hypotheses. Each input splits. It also explains the current question about a five-element circuit in a deficient column. Finding a witness with a different circuit would not yet give a partition.
+The [rank-six comparison](rank-six-conditions.md) gives eight explicit inputs separating three hypotheses. Each input splits. It also records the question raised at that stage about a five-element circuit in a deficient column. Finding a witness with a different circuit would not yet give a partition.
 
 ## Reproduce the finite checks
 
